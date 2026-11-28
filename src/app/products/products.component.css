@@ -1,0 +1,11 @@
+/* Make the products page container white to override global gray body */
+.container.light-gray {
+		background-color: #ffffff;
+		padding: 24px 32px;
+		min-height: calc(100vh - 220px);
+}
+
+.container.light-gray .row {
+	background: transparent;
+}
+

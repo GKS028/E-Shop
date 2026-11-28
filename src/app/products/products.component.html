@@ -1,0 +1,20 @@
+
+<div class="container light-gray my-5">
+    <div class="row">
+        <div class="col-3">
+            <app-filters (filterChanged)="filtersChanged($event)" [minPrice]="minPrice" [maxPrice]="maxPrice"></app-filters>
+        </div>
+        <div class="col-9">
+            <app-sort-header [itemsToShow]="pageSize" [pageItems]="productCount" (sortHeaderChanges)="sortFiltersChanged($event)"></app-sort-header>
+           <div class="product-grid-3">
+            <app-product-card *ngFor="let p of products" [product]="p"></app-product-card>
+           </div>
+            <app-pagination *ngIf="productCount"
+  [pageItems]="productCount"
+  [currentPage]="currentPageIndex"
+  [pageSize]="pageSize"
+  (pageChange)="display($event)">
+</app-pagination>
+        </div>
+    </div>
+</div>

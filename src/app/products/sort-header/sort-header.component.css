@@ -1,0 +1,79 @@
+:host ::ng-deep .mat-form-field .mat-form-field-label,
+:host ::ng-deep .mat-mdc-form-field .mat-mdc-floating-label,
+:host ::ng-deep .mat-mdc-form-field .mdc-floating-label,
+:host ::ng-deep .mdc-floating-label {
+  color: rgba(0, 0, 0, 0.87) !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+:host ::ng-deep .mat-form-field-appearance-outline .mat-form-field-outline,
+:host ::ng-deep .mat-mdc-form-field-outline,
+:host ::ng-deep .mat-mdc-notched-outline,
+:host ::ng-deep .mdc-notched-outline,
+:host ::ng-deep .mat-mdc-form-field .mdc-notched-outline__path {
+  border-color: #00c853 !important;
+  stroke: #00c853 !important;
+}
+
+:host ::ng-deep .mat-form-field-appearance-outline .mat-form-field-outline-thick,
+:host ::ng-deep .mat-mdc-form-field-outline-thick,
+:host ::ng-deep .mat-mdc-form-field .mdc-notched-outline__path {
+  border-color: #00c853 !important;
+  stroke: #00c853 !important;
+}
+
+:host ::ng-deep mat-form-field.mat-form-field-appearance-outline .mat-form-field-infix,
+:host ::ng-deep .mat-mdc-form-field .mat-form-field-infix {
+  background-color: transparent !important;
+}
+
+:host ::ng-deep .mat-mdc-select-value,
+:host ::ng-deep .mat-select-value,
+:host ::ng-deep .mat-mdc-select-value-text,
+:host ::ng-deep .mat-select-value-text,
+:host ::ng-deep .mat-mdc-select-value .mat-mdc-select-value-text,
+:host ::ng-deep .mat-mdc-select-trigger,
+:host ::ng-deep .mat-select-trigger {
+  color: rgba(0, 0, 0, 0.87) !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+:host ::ng-deep .mat-form-field-appearance-outline .mat-form-field-outline,
+:host ::ng-deep .mat-mdc-form-field-outline,
+:host ::ng-deep .mat-mdc-notched-outline,
+:host ::ng-deep .mat-mdc-form-field-outline-thick,
+:host ::ng-deep .mat-mdc-notched-outline .mdc-notched-outline,
+:host ::ng-deep .mat-form-field-appearance-outline .mat-form-field-outline-thick,
+:host ::ng-deep .mat-mdc-form-field .mdc-notched-outline__path {
+  border-color: rgba(0, 0, 0, 0.38) !important;
+  stroke: rgba(0, 0, 0, 0.38) !important;
+}
+
+:host ::ng-deep .mat-mdc-form-field .mat-form-field-infix,
+:host ::ng-deep .mat-form-field .mat-form-field-infix,
+:host ::ng-deep .mat-mdc-form-field .mat-mdc-form-field-infix{
+  background-color: white !important;
+}
+
+.products-found{
+    font-size:14px;
+    font-weight:bold;
+}
+
+.view-toggle-group{
+    margin-right: 20px;
+    background-color: #f1f1f1;
+    border-radius: 5px;
+}
+
+
+.mat-button-toggle{
+    border-radius:5px;
+    padding:5px;
+}
+
+.mat-select-value{
+    font-size:14px;
+}

@@ -1,0 +1,65 @@
+<section class="mt-5 mb-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-12">
+                <h2 class="mb-1">My Wishlist</h2>
+                <ng-container *ngIf="wishlistItems$|async as items">
+                        <p *ngIf="items.length>0; else noProductTemplate">
+                            There are {{items.length}} products in this wishlist.
+                        </p>
+                         <ng-template #noProductTemplate>
+                    <p>There are No products in this wishlist.</p>
+                </ng-template>
+                </ng-container>
+               
+                
+            </div>
+        </div>
+           <ng-container *ngIf="wishlistItems$|async as items">
+        <table class="table" *ngIf="items.length>0">
+            <thead>
+                <tr>
+                    <th scope="col"></th>
+                    <th scope="col">Product</th>
+                    <th scope="col">Amount</th>
+                    <th scope="col">Status</th>
+                    <th scope="col">Action</th>
+                    <th scope="col">Remove</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let item of items;">
+                   <th scope="row"><mat-checkbox></mat-checkbox></th>
+                
+                <td>
+                    <div class="product-cell">
+                        <img [src]="getImage(item)" alt="{{item.product.name}}" width="50">
+                        <div class="product-name">{{item.product.name}}</div>
+                    </div>
+                </td>
+                <td>
+                    <div class="price">
+                            <span class="current-price">{{item.product.newPrice | currency:'INR'}}</span>
+                            <span class="old-price" *ngIf="item.product.isOnDiscount">{{item.product.originalPrice | currency:'INR'}}</span>
+                    </div>
+                </td>
+                <td>
+                    <span *ngIf="item.product.inStock" class="badge badge-success">In Stock</span>
+                      <span *ngIf="!item.product.inStock" class="badge badge-danger">Out of Stock</span>
+                </td>
+                <td>
+                    <button *ngIf="item.product.inStock" class="btn btn-primary" (click)="addToCart(item.product)">Add to Cart</button>
+                    <button *ngIf="!item.product.inStock" class="btn btn-danger" >Contact Us</button>
+                </td>
+                <td>
+                    <button mat-icon-button (click)="removeItem(item.productId)">
+                        <mat-icon>delete</mat-icon>
+                    </button>
+                </td>
+                </tr>
+            </tbody>
+        </table>
+    </ng-container>
+    </div>
+ 
+</section>

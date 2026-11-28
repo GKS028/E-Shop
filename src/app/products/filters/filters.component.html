@@ -1,0 +1,58 @@
+<div class="filter-container">
+    <div class="filter-header mb-5 mt-3">
+        <h4>Filters</h4>
+    </div>
+    <div class="filter-section">
+        <h3>Categories</h3>
+    <div class="select-checkbox">
+        <p *ngFor="let category of categories$|async">
+            <label class="native-checkbox">
+                <input type="checkbox" [checked]="selectedCategoryIds.includes(category.id)" (change)="toggleCategory(category.id)" /> {{ category.name }}
+            </label>
+        </p>
+    </div>
+    </div>
+    <div class="filter-section">
+        <h3>Brands</h3>
+        <div class="select-checkbox">
+        <p *ngFor="let brand of brands$|async">
+            <label class="native-checkbox">
+                <input type="checkbox" [checked]="selectedBrandIds.includes(brand.id)" (change)="toggleBrand(brand.id)" /> {{ brand.name }}
+            </label>
+        </p>
+    </div>
+    </div>
+    <div class="filter-section">
+        <h3>Stock</h3>
+        <mat-button-toggle-group name="fontStyle" aria-label="Font Style">
+           <mat-button-toggle [value]="true" (change)="toggleStock(true)">In-Stock</mat-button-toggle>
+            <mat-button-toggle [value]="false" (change)="toggleStock(false)">Out-of-Stock</mat-button-toggle>
+          </mat-button-toggle-group>
+    </div>
+    <div class="filter-section">
+        <h3>Price</h3>
+        <div *ngIf="minPrice !== null && maxPrice !== null && maxPrice > 0">
+            <input
+              class="filter-slider"
+              type="range"
+              [min]="minPrice"
+              [max]="maxPrice"
+              [step]="100"
+              [value]="selectedPrice"
+              (input)="minPriceChange($any($event.target).value)"
+            />
+            <div class="price-values">Price: {{ getFormattedPrice(selectedMinPrice) }} - {{ getFormattedPrice(selectedPrice) }}</div>
+        </div>
+        <div *ngIf="!(minPrice !== null && maxPrice !== null && maxPrice > 0)" class="price-values">
+            Price: {{ getFormattedPrice(selectedMinPrice) }} - {{ getFormattedPrice(selectedPrice) }}
+        </div>
+    </div>
+    <div class="filter-section">
+        <h3>Rating</h3>
+        <div *ngFor="let rating of ratings">
+            <mat-checkbox [checked]="selectedRating.includes(rating.value)" (change)="toggleRating(rating.value)">
+                <s-rating [rating]="rating.value"></s-rating>
+            </mat-checkbox>
+        </div>
+    </div>
+</div>

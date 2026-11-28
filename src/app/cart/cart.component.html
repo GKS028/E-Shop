@@ -1,0 +1,68 @@
+<section class="mt-5 mb-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-12">
+                <h2 class="mb-1">My Cart</h2>
+                <ng-container *ngIf="cartItems$ | async as items">
+                    <p *ngIf="items.length > 0; else emptyCart">
+                        There are {{items.length}} products in your cart.
+                    </p>
+                    <ng-template #emptyCart>
+                        <p>Your cart is empty.</p>
+                        <a class="btn btn-primary" routerLink="/products">Continue shopping</a>
+                    </ng-template>
+                </ng-container>
+            </div>
+        </div>
+
+        <ng-container *ngIf="cartItems$ | async as items">
+            <table class="table cart-table" *ngIf="items.length > 0">
+                <thead>
+                    <tr>
+                        <th scope="col">Product</th>
+                        <th scope="col">Price</th>
+                        <th scope="col">Quantity</th>
+                        <th scope="col">Subtotal</th>
+                        <th scope="col">Remove</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let item of items">
+                        <td>
+                            <div class="product-cell">
+                                <img [src]="getImage(item)" alt="{{item.name}}">
+                                <div class="product-name">{{item.name}}</div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="price">
+                                <span class="current-price">{{item.price | currency:'INR'}}</span>
+                                <span class="old-price" *ngIf="item.isOnDiscount">{{item.originalPrice | currency:'INR'}}</span>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="qty">
+                                <button type="button" class="qty-btn" (click)="decrease(item)" [disabled]="item.quantity <= 1">-</button>
+                                <span class="qty-value">{{item.quantity}}</span>
+                                <button type="button" class="qty-btn" (click)="increase(item)" [disabled]="!canIncrease(item)">+</button>
+                            </div>
+                        </td>
+                        <td class="current-price">{{item.price * item.quantity | currency:'INR'}}</td>
+                        <td>
+                            <button mat-icon-button type="button" (click)="removeItem(item.productId)">
+                                <mat-icon>delete</mat-icon>
+                            </button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="cart-footer" *ngIf="items.length > 0">
+                <button type="button" class="btn btn-outline-secondary" (click)="clear()">Clear cart</button>
+                <div class="cart-total">
+                    Total: <span class="current-price">{{cartTotal$ | async | currency:'INR'}}</span>
+                </div>
+            </div>
+        </ng-container>
+    </div>
+</section>

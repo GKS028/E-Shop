@@ -1,0 +1,15 @@
+<div class="pagination-container">
+   <button class="nav-arrow" type="button" (click)="onPageChange(currentPage - 1)" [disabled]="currentPage === 0">
+    <span aria-hidden="true">‹</span>
+   </button>
+   <button *ngFor="let page of getPaginationArray()" class="mat-page" [class.mat-page-active]="page === currentPage"
+   [disabled]="page === -1"
+   (click)="onPageChange(page)"
+   >
+    <ng-container *ngIf="page !== -1">{{ page + 1 }}</ng-container>
+    <ng-container *ngIf="page === -1">...</ng-container>
+   </button>
+   <button class="nav-arrow" type="button" (click)="onPageChange(currentPage + 1)" [disabled]="currentPage === totalPages - 1">
+    <span aria-hidden="true">›</span>
+   </button>
+</div>

@@ -1,0 +1,6 @@
+<ng-container *ngFor="let _ of getArray(rating)">
+    <mat-icon class="rating-star">star</mat-icon>
+</ng-container>
+<ng-container *ngFor="let _ of getArray(5 - rating)">
+    <mat-icon class="rating-star">star_border</mat-icon>
+</ng-container>
